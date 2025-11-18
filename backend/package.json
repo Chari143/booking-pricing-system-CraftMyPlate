@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "tsx watch src/index.ts",
     "build": "tsc",
-    "prestart": "npm run prisma:generate && npm run build",
+    "prestart": "npm run prisma:generate && npm run db:migrate:deploy && npm run build",
     "start": "node --enable-source-maps dist/src/index.js",
     "prisma:generate": "prisma generate",
     "db:migrate": "prisma migrate dev",
