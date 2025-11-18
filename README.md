@@ -1,4 +1,4 @@
-# Workspace Booking App (Simple)
+# Workspace Booking App
 
 This app lets you book meeting rooms. You can create bookings, cancel them, and see daily analytics.
 
