@@ -1,0 +1,35 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Room {
+  id             Int       @id
+  name           String
+  baseHourlyRate Int
+  capacity       Int
+  bookings       Booking[]
+}
+
+enum BookingStatus {
+  CONFIRMED
+  CANCELLED
+}
+
+model Booking {
+  id         String        @id @default(cuid())
+  roomId     Int
+  room       Room          @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  userName   String
+  startTime  DateTime
+  endTime    DateTime
+  totalPrice Int
+  status     BookingStatus @default(CONFIRMED)
+  createdAt  DateTime      @default(now())
+
+  @@index([roomId, startTime, endTime])
+}
